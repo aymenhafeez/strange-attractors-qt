@@ -138,7 +138,7 @@ class WorkspaceToolbar:
         self.sync_explore()
 
     def sync_explore(self):
-        explore_visible = self._visible and self._mode == "explore"
+        explore_visible = self._visible and self._mode in ("explore", "builder")
         for action in self._explore_actions:
             action.setVisible(explore_visible)
 

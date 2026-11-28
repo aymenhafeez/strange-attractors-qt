@@ -102,7 +102,9 @@ class MainMenuBar(QtWidgets.QMenuBar):
 
         workspace_menu = self.addMenu("&Workspace")
         self.workspace_mode_actions = self._add_choice_menu(
-            workspace_menu, "Mode", {"system": "System", "explore": "Explore"}
+            workspace_menu,
+            "Mode",
+            {"system": "System", "explore": "Explore", "builder": "Builder"},
         )
         workspace_menu.addSeparator()
         self.explore_workspace_action = workspace_menu.addAction("Explore workspace")
