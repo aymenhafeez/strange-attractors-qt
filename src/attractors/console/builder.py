@@ -400,3 +400,112 @@ class BuilderPanel(QtWidgets.QWidget):
 
         if self._apply(item):
             self._select(item)
+
+    def apply_edit(self):
+        key = self._selected_key()
+        if key is None:
+            return
+
+        old = self.items()[key]
+        item = self.editor.item()
+        if not item.name:
+            self._show_error("Name can't be empty")
+            return
+
+        if not self._apply(item):
+            return
+
+        if item.name != old.name:
+            self.remove(old)
+        self._select(item)
+
+    def remove_selected(self):
+        key = self._selected_key()
+        if key is not None:
+            self.remove(self.items()[key])
+
+    def remove(self, item):
+        if isinstance(item, SliderItem):
+            self._explorer.remove_slider(item.name)
+        else:
+            self._explorer.remove_trace(item.name)
+
+    def _apply(self, item):
+        items = self.items()
+        try:
+            if isinstance(item, SliderItem):
+                apply_slider(self._explorer, item)
+                created = []
+            else:
+                created = apply_trace(self._explorer, item)
+        except (ParseError, ValueError, TypeError, ArithmeticError) as exc:
+            self._show_error(f"{item.name}: {exc}")
+            return False
+
+        for slider in created:
+            items[item_key(slider)] = slider
+        items[item_key(item)] = item
+        self._show_error("")
+        self._refresh_list()
+
+        return True
+
+    def _prune(self):
+        explorer = self._explorer
+        live = {("slider", name) for name in explorer.slider_names()} | {
+            ("trace", name) for name in explorer.trace_names()
+        }
+        items = self.items()
+        for key in [key for key in items if key not in live]:
+            del items[key]
+
+        self._refresh_list()
+
+    def _selected_key(self):
+        current = self.item_list.currentItem()
+        return (
+            None if current is None else current.data(QtCore.Qt.ItemDataRole.UserRole)
+        )
+
+    def _refresh_list(self):
+        selected = self._selected_key()
+
+        with QtCore.QSignalBlocker(self.item_list):
+            self.item_list.clear()
+            for key, item in self.items().items():
+                kind = "slider" if key[0] == "slider" else KINDS[item.kind].label
+                entry = QtWidgets.QListWidgetItem(f"{item.name}  ({kind})")
+                entry.setData(QtCore.Qt.ItemDataRole.UserRole, key)
+                self.item_list.addItem(entry)
+                if key == selected:
+                    self.item_list.setCurrentItem(entry)
+
+        # only reload on a selection change so unapplied edits survive a refresh
+        if self._selected_key() != selected:
+            self._load_selected()
+
+    def _select(self, item):
+        key = item_key(item)
+        for row in range(self.item_list.count()):
+            if self.item_list.item(row).data(QtCore.Qt.ItemDataRole.UserRole) == key:
+                self.item_list.setCurrentRow(row)
+                return
+
+    def _load_selected(self, *_args):
+        key = self._selected_key()
+        item = None if key is None else self.items()[key]
+        self.editor.load(item)
+        self.remove_button.setEnabled(item is not None)
+        self.apply_button.setEnabled(item is not None)
+
+    def _show_error(self, message):
+        self.error_label.setText(message)
+        self.error_label.setVisible(bool(message))
+
+    @staticmethod
+    def _unique_name(prefix, taken, *, sep):
+        index = 1
+        while f"{prefix}{sep}{index}" in taken:
+            index += 1
+
+        return f"{prefix}{sep}{index}"
