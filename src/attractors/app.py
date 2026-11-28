@@ -284,6 +284,7 @@ class Window(QtWidgets.QMainWindow):
         self._left_docks = {
             "system": [self.parameters_dock, self.view_options_dock, self.data_dock],
             "explore": [panel.files_dock, panel.variables_dock],
+            "builder": [panel.builder_dock],
         }
         self._right_docks = [
             self.right_panel.trajectory_dock,
@@ -608,7 +609,7 @@ class Window(QtWidgets.QMainWindow):
     def set_workspace_mode(self, mode):
         self.workspace_mode = mode
         self.dock_layout.switch(mode)
-        self.jupyter_console_panel.set_explore_visible(mode == "explore")
+        self.jupyter_console_panel.set_explore_visible(mode in ("explore", "builder"))
         self._sync_dock_state()
         self.menu_bar.workspace_mode_actions[mode].setChecked(True)
 
@@ -1278,6 +1279,7 @@ class Window(QtWidgets.QMainWindow):
             "to restore the default arrangement.</p>"
             "<p><b>Scripting</b><br>"
             "Choose Workspace → Mode → Explore for general Python plotting, "
+            "Builder to make interactive plots without code, "
             "or System to work with the selected system. "
             "Find sample scripts under Workspace → Examples and command "
             "references under System help and Workspace help.</p>"

@@ -126,6 +126,7 @@ class DockLayout(QtCore.QObject):
         plot = add("plot", left)
         script = add("script", left)
         files = add("files", left)
+        builder = add("builder", left)
         variables = add("variables", left)
         console = add("console", left)
         table = add("table", left)
@@ -141,6 +142,7 @@ class DockLayout(QtCore.QObject):
             window.tabifyDockWidget(console, script)
             window.tabifyDockWidget(console, files)
             window.tabifyDockWidget(console, variables)
+            window.tabifyDockWidget(console, builder)
             window.splitDockWidget(trajectories, presets, vertical)
             window.tabifyDockWidget(presets, custom)
             visible = [
@@ -152,12 +154,20 @@ class DockLayout(QtCore.QObject):
                 presets,
                 custom,
             ]
-        else:
+        elif self.mode == "explore":
             window.splitDockWidget(files, script, horizontal)
             window.splitDockWidget(script, plot, horizontal)
             window.splitDockWidget(plot, console, vertical)
             window.splitDockWidget(files, variables, vertical)
+            window.tabifyDockWidget(files, builder)
             visible = [files, variables, script, plot, console]
+        else:
+            window.splitDockWidget(builder, plot, horizontal)
+            window.splitDockWidget(plot, console, vertical)
+            window.tabifyDockWidget(builder, files)
+            window.tabifyDockWidget(builder, script)
+            window.tabifyDockWidget(builder, variables)
+            visible = [builder, plot]
 
         window.tabifyDockWidget(plot, table)
         window.tabifyDockWidget(plot, view3d)
@@ -174,6 +184,7 @@ class DockLayout(QtCore.QObject):
                 plot,
                 script,
                 files,
+                builder,
                 variables,
                 console,
                 table,
@@ -209,6 +220,8 @@ class DockLayout(QtCore.QObject):
         presets.raise_()
         console.raise_()
         plot.raise_()
+        if self.mode == "builder":
+            builder.raise_()
         self.resize_defaults()
         QtCore.QTimer.singleShot(0, self.resize_defaults)
         self._changing = False
@@ -247,6 +260,12 @@ class DockLayout(QtCore.QObject):
                     [int(height * 0.65), int(height * 0.35)],
                     vertical,
                 )
+        elif self.mode == "builder":
+            self.window.resizeDocks(
+                [docks["builder"], docks["plot"]],
+                [int(width * 0.25), int(width * 0.75)],
+                horizontal,
+            )
         else:
             self.window.resizeDocks(
                 [docks["files"], docks["script"], docks["plot"]],
@@ -288,7 +307,7 @@ class DockLayout(QtCore.QObject):
 
         self.docks = {dock.objectName(): dock for dock in self.docks.values()}
 
-        for mode in ("system", "explore"):
+        for mode in ("system", "explore", "builder"):
             state = settings.value(f"layout/docks/{mode}")
             if state is not None:
                 self.states[mode] = state
