@@ -91,4 +91,4 @@ def saved_theme(settings):
 
 def saved_mode(settings):
     mode = settings.value("layout/workspace_mode", "system")
-    return mode if mode in {"system", "explore"} else "system"
+    return mode if mode in {"system", "explore", "builder"} else "system"
