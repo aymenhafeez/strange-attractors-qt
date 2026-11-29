@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 import functools
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -29,6 +30,48 @@ class Kind:
 KINDS = {
     "function": Kind(
         "Function y = f(x)", "plot", {"y": "a * sin(b * x)"}, {"x": (-10.0, 10.0)}, 1000
+    ),
+    "parametric": Kind(
+        "Parametric curve",
+        "plot",
+        {"x": "cos(a * t)", "y": "sin(b * t)"},
+        {"t": (0.0, 2 * math.pi)},
+        1000,
+    ),
+    "points": Kind(
+        "Points",
+        "plot",
+        {"x": "cos(a * t)", "y": "sin(b * t)"},
+        {"t": (0.0, 2 * math.pi)},
+        60,
+    ),
+    "heatmap": Kind(
+        "Heatmap z = f(x, y)",
+        "plot",
+        {"z": "sin(a * x) * cos(b * y)"},
+        {"x": (-5.0, 5.0), "y": (-5.0, 5.0)},
+        200,
+    ),
+    "curve3d": Kind(
+        "3D curve",
+        "view3d",
+        {"x": "cos(a * t)", "y": "sin(b * t)", "z": "t / 10"},
+        {"t": (0.0, 8 * math.pi)},
+        2000,
+    ),
+    "points3d": Kind(
+        "3D points",
+        "view3d",
+        {"x": "cos(a * t)", "y": "sin(b * t)", "z": "t / 10"},
+        {"t": (0.0, 8 * math.pi)},
+        200,
+    ),
+    "surface": Kind(
+        "Surface z = f(x, y)",
+        "view3d",
+        {"z": "sin(a * x) * cos(b * y)"},
+        {"x": (-5.0, 5.0), "y": (-5.0, 5.0)},
+        100,
     ),
 }
 
@@ -480,7 +523,7 @@ class BuilderPanel(QtWidgets.QWidget):
                 if key == selected:
                     self.item_list.setCurrentItem(entry)
 
-        # only reload on a selection change so unapplied edits survive a refresh
+        # only reload on selection change so unapplied edits stay after refreshing
         if self._selected_key() != selected:
             self._load_selected()
 
