@@ -200,6 +200,11 @@ MENUBAR = """
 """
 
 PANEL_INPUTS = """
+    QWidget#builderPanel QListWidget,
+    QWidget#builderPanel QLineEdit,
+    QWidget#builderPanel QPlainTextEdit,
+    QWidget#builderPanel QAbstractSpinBox,
+    QWidget#builderPanel QComboBox,
     QWidget#panelSurface QTextEdit,
     QWidget#panelSurface QAbstractSpinBox,
     QWidget#controlPanelSliders QLineEdit,
@@ -214,6 +219,7 @@ PANEL_INPUTS = """
     QWidget#panelSurface QTextEdit{
         border: 1px solid palette(mid);
     }
+    QWidget#builderNotes:hover,
     QWidget#panelSurface QLineEdit:hover {
         border: 1px solid palette(accent);
     }
@@ -232,7 +238,20 @@ SIDE_PANEL = (
         background: palette(window);
         border: 0px;
     }
+    QWidget#controlPanel QListWidget {
+        background: palette(window);
+        border: 0px;
+    }
 
+    QWidget#builderNotes {
+        background: palette(window);
+    }
+    QWidget#builderNotes:hover {
+        border: 1px solid palette(accent);
+    }
+
+    QWidget#builderPanel,
+    QWidget#builderEdit,
     QWidget#controlPanelSliders {
         background: palette(base);
         border: 0px;

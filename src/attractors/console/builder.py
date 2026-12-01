@@ -13,7 +13,7 @@ from pyqtgraph.Qt import QtCore, QtWidgets
 
 from ..core.expression_parser import CONSTANTS, FUNCTIONS, ParseError, compile_function
 from ..presets import preset_filename
-from ..ui.style import plot_colours
+from ..ui.style import SIDE_PANEL, plot_colours
 from .explorer import PLOT_MODE_OVERLAY
 from .script_browser import default_scripts_dir
 
@@ -338,6 +338,9 @@ class BuilderPanel(QtWidgets.QWidget):
         # build items per explorer and get key with item_key()
         self._items = {}
         self._notes = {}
+        self.setObjectName("builderPanel")
+        self.setAttribute(QtCore.Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(SIDE_PANEL)
 
         layout = QtWidgets.QVBoxLayout(self)
         layout.setContentsMargins(6, 6, 6, 6)
@@ -376,6 +379,7 @@ class BuilderPanel(QtWidgets.QWidget):
         self.item_list.currentItemChanged.connect(self._load_selected)
 
         edit_host = QtWidgets.QWidget()
+        edit_host.setObjectName("builderEdit")
         edit_layout = QtWidgets.QVBoxLayout(edit_host)
         edit_layout.setContentsMargins(0, 4, 0, 0)
 
@@ -398,12 +402,14 @@ class BuilderPanel(QtWidgets.QWidget):
             f"{', '.join(FUNCTIONS)}. Constants: {', '.join(CONSTANTS)}. "
             "Any other name becomes a slider."
         )
+        # help_label.setStyleSheet("background: palette(base);")
         help_label.setWordWrap(True)
         help_label.setEnabled(False)
         edit_layout.addWidget(help_label)
 
         self.notes = QtWidgets.QPlainTextEdit()
-        self.notes.setStyleSheet("background: palette(base);")
+        self.notes.setObjectName("builderNotes")
+        self.notes.setStyleSheet(SIDE_PANEL)
         self.notes.setPlaceholderText("Notes")
         edit_layout.addWidget(self.notes)
         # edit_layout.addStretch(1)
