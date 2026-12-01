@@ -33,8 +33,6 @@ class Kind:
     samples: int
 
 
-# use a and b params so there's sliders to use by default
-# TODO: add presets like 3d curve, surface, heatmaps etc.
 KINDS = {
     "function": Kind(
         "Function y = f(x)", "plot", {"y": "a * sin(b * x)"}, {"x": (-10.0, 10.0)}, 1000
@@ -123,7 +121,7 @@ def evaluate(explorer, func, params, domain):
         if name not in values:
             raise ValueError(f"No slider named {name!r}")
 
-    # numpy scalars give inf/nan rather instead of raising so allows the plot checks to report them
+    # numpy scalars give inf/nan rather than raising so allow the plot checks to report them
     with np.errstate(all="ignore"):
         result = func(**domain, **{name: np.float64(values[name]) for name in params})
 
