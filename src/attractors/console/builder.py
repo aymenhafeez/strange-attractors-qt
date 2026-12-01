@@ -2,18 +2,26 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 import functools
+import json
 import math
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
+from pathlib import Path
 
 import numpy as np
 import pyqtgraph as pg
 from pyqtgraph.Qt import QtCore, QtWidgets
 
 from ..core.expression_parser import CONSTANTS, FUNCTIONS, ParseError, compile_function
+from ..presets import preset_filename
 from ..ui.style import plot_colours
 from .explorer import PLOT_MODE_OVERLAY
+from .script_browser import default_scripts_dir
 
 COLOUR_MAPS = pg.colormap.listMaps(source="matplotlib")
+
+
+def builds_dir():
+    return default_scripts_dir().parent / "builds"
 
 
 @dataclass(frozen=True)
@@ -331,6 +339,7 @@ class BuilderPanel(QtWidgets.QWidget):
         self._explorer = None
         # build items per explorer and get key with item_key()
         self._items = {}
+        self._notes = {}
 
         layout = QtWidgets.QVBoxLayout(self)
         layout.setContentsMargins(6, 6, 6, 6)
@@ -417,10 +426,12 @@ class BuilderPanel(QtWidgets.QWidget):
         for manager in (console_panel.plots, console_panel.views3d):
             manager.current_changed.connect(lambda _name: self.sync())
             manager.views_changed.connect(self.sync)
-            manager.view_removed.connect(
-                lambda _name, view: self._items.pop(view.explore, None)
-            )
+            manager.view_removed.connect(self._forget_view)
         self.sync()
+
+    def _forget_view(self, _name, view):
+        self._items.pop(view.explore, None)
+        self._notes.pop(view.explore, None)
 
     def items(self):
         return self._items.setdefault(self._explorer, {})
@@ -430,8 +441,10 @@ class BuilderPanel(QtWidgets.QWidget):
         if explorer is not self._explorer:
             if self._explorer is not None:
                 self._explorer.changed.disconnect(self._prune)
+                self._notes[self._explorer] = self.notes.toPlainText()
             self._explorer = explorer
             explorer.changed.connect(self._prune)
+            self.notes.setPlainText(self._notes.get(explorer, ""))
 
         kind, name = self._console_panel.active_view_key()
         self.target_label.setText(
@@ -446,6 +459,62 @@ class BuilderPanel(QtWidgets.QWidget):
                 self.add_menu.addAction(spec.label).setData(key)
 
         self._prune()
+
+    def save_build(self):
+        name, accepted = QtWidgets.QInputDialog.getText(self, "Save build", "Name:")
+        if not accepted:
+            return
+
+        kind, _name = self._console_panel.active_view_key()
+        values = self._explorer.params()
+        items = self.items().values()
+        data = {
+            "view": kind,
+            "notes": self.notes.toPlainText(),
+            "sliders": [
+                asdict(replace(item, value=values[item.name]))
+                for item in items
+                if isinstance(item, SliderItem)
+            ],
+            "traces": [asdict(item) for item in items if isinstance(item, TraceItem)],
+        }
+
+        try:
+            path = builds_dir() / preset_filename(name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            self._show_error(f"Could not save build: {exc}")
+
+    def _fill_load_menu(self):
+        self.load_menu.clear()
+        for path in sorted(builds_dir().glob("*.json")):
+            self.load_menu.addAction(path.stem).setData(str(path))
+
+        if self.load_menu.isEmpty():
+            self.load_menu.addAction("No saved builds").setEnabled(False)
+
+    def load_build(self, path):
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+            sliders = [SliderItem(**slider) for slider in data["sliders"]]
+            traces = [TraceItem(**trace) for trace in data["traces"]]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            self._show_error(f"Could not load build: {exc}")
+            return
+
+        kind, _name = self._console_panel.active_view_key()
+        if data["view"] != kind:
+            self._show_error(
+                f"This build is for a {data['view']} view, not a {kind} view"
+            )
+            return
+
+        self._explorer.clear()
+        for item in sliders + traces:
+            self._apply(item)
+
+        self.notes.setPlainText(data["notes"])
 
     def add(self, kind):
         explorer = self._explorer
