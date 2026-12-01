@@ -195,6 +195,7 @@ class ModeToolbar(_Toolbar):
 
         for mode, icon_name in (
             ("explore", "workspace-explore"),
+            ("builder", "workspace-builder"),
             ("system", "workspace-system"),
         ):
             action = workspace_actions[mode]

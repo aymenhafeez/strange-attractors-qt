@@ -17,21 +17,22 @@ analysis
 `analysis --help` will show the available flags.
 
 ```
-usage: analysis [-h] [--reset] [--explore] [--system] [--default] [--fullscreen]
-                [--attractor {Lorenz,Three-scroll,Double-scroll,Lorenz84,Aizawa,Loop chaotic,Burke-Shaw,Dadras,Four wing}] [--preset PRESET]
-                [--mode {Lyapunov,Projection,Poincare,Bifurcation}] [--theme {system,light,dark}]
+usage: analysis [-h] [--reset] [--explore] [--builder] [--system] [--default] [--fullscreen]
+                [--attractor {Lorenz,Three-scroll,Double-scroll,Lorenz84,Aizawa,Loop chaotic,Burke-Shaw,Dadras,Four wing,Duffing oscillator,Forced Duffing oscillator,Van der Pol oscillator}]
+                [--preset PRESET] [--mode {Lyapunov,Projection,Poincare,Bifurcation,Signal,Trajectory}] [--theme {system,light,dark}]
 
 options:
   -h, --help            show this help message and exit
   --reset               Run with fresh session state
   --explore             Run explore workspace
+  --builder             Run builder workspace
   --system              Run system workspace
   --default             Run with the default layout without resetting session state
   --fullscreen          Run in fullscreen
-  --attractor {Lorenz,Three-scroll,Double-scroll,Lorenz84,Aizawa,Loop chaotic,Burke-Shaw,Dadras,Four wing}
+  --attractor {Lorenz,Three-scroll,Double-scroll,Lorenz84,Aizawa,Loop chaotic,Burke-Shaw,Dadras,Four wing,Duffing oscillator,Forced Duffing oscillator,Van der Pol oscillator}
                         Load with a builtin attractor
   --preset PRESET       Load a saved preset system
-  --mode {Lyapunov,Projection,Poincare,Bifurcation}
+  --mode {Lyapunov,Projection,Poincare,Bifurcation,Signal,Trajectory}
                         Run analysis mode
   --theme {system,light,dark}
                         Set the theme for plot/view widgets
@@ -122,6 +123,20 @@ the Peter de Jong attractor. You can also run `explore.help()`, also optionally 
 
 You can return to the viewport area from the toolbar or _Workspace_ $\rightarrow$ _Mode_
 $\rightarrow$ _System_.
+
+## Builder workspace
+
+The builder workspace provides a much simpler interface for creating interactive plots.
+Here, you can simply select a dimension, a plot type and input the equations. Parameter
+names automatically get detected and sliders created for them.
+
+<img src="media/image_13.png" />
+
+Notes on a given plot, as well as the equations and slider configurations can be saved
+and loaded.
+
+All saved information from the app can be found in the app directory which can be
+accessed from the _File_ $\rightarrow$ _Open preset folder_ menu option.
 
 If you run into any issues check the output panel (toggled from the bottom left or the
 _View_ menu option) and file a bug report.

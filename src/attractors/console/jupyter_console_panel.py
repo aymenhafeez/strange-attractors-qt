@@ -6,6 +6,7 @@ from pyqtgraph.Qt import QtCore, QtWidgets
 from qtconsole import inprocess
 
 from ..ui.style import PANEL_SURFACE, plot_colours
+from .builder import BuilderPanel
 from .density import check_extent, check_image
 from .docked_views import DockedViewManager
 from .explorer import PLOT_MODE_REPLACE, PlotExplorer, parse_mode
@@ -537,6 +538,9 @@ class JupyterConsolePanel(QtCore.QObject):
 
         self.files_dock = dock_layout.add("files", "Files", self.script_browser)
 
+        self.builder = BuilderPanel(self)
+        self.builder_dock = dock_layout.add("builder", "Builder", self.builder)
+
         self.console_dock = dock_layout.add("console", "Console", self._console_host)
         self._console_timer = QtCore.QTimer(self)
         self._console_timer.setSingleShot(True)
@@ -585,6 +589,7 @@ class JupyterConsolePanel(QtCore.QObject):
             self.script_dock,
             self.variables_dock,
             self.files_dock,
+            self.builder_dock,
             self.console_dock,
             *self.plots.docks(),
             *self.views3d.docks(),

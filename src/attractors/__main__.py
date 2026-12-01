@@ -28,6 +28,7 @@ def main():
         "--reset", action="store_true", help="Run with fresh session state"
     )
     parser.add_argument("--explore", action="store_true", help="Run explore workspace")
+    parser.add_argument("--builder", action="store_true", help="Run builder workspace")
     parser.add_argument("--system", action="store_true", help="Run system workspace")
     parser.add_argument(
         "--default",
@@ -61,6 +62,7 @@ def main():
 
     actions = {
         "explore": lambda: w.set_workspace_mode("explore"),
+        "builder": lambda: w.set_workspace_mode("builder"),
         "system": lambda: w.set_workspace_mode("system"),
         "default": w.restore_default_layout,
         "attractor": lambda: w.controls.dropdown.setCurrentText(args.attractor),
