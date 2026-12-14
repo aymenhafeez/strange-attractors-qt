@@ -1304,7 +1304,13 @@ class Window(QtWidgets.QMainWindow):
             self.jupyter_console_panel,
             self.status_bar,
         )
-        self.set_workspace_mode(session_store.saved_mode(settings))
+
+    def showEvent(self, a0):
+        super().showEvent(a0)
+        if self.dock_layout.mode is None:
+            self.set_workspace_mode(
+                session_store.saved_mode(session_store.app_settings())
+            )
 
     def _reset_session_state(self):
         session_store.clear(session_store.app_settings())
