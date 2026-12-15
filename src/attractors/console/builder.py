@@ -345,9 +345,6 @@ class BuilderPanel(QtWidgets.QWidget):
         layout = QtWidgets.QVBoxLayout(self)
         layout.setContentsMargins(6, 6, 6, 6)
 
-        self.target_label = QtWidgets.QLabel()
-        layout.addWidget(self.target_label)
-
         buttons = QtWidgets.QHBoxLayout()
         self.add_button = QtWidgets.QToolButton()
         self.add_button.setText("Add")
@@ -451,9 +448,6 @@ class BuilderPanel(QtWidgets.QWidget):
             self.notes.setPlainText(self._notes.get(explorer, ""))
 
         kind, name = self._console_panel.active_view_key()
-        self.target_label.setText(
-            f"Adding to: {'3D view' if kind == 'view3d' else 'plot'} {name!r}"
-        )
 
         self.add_menu.clear()
         self.add_menu.addAction("Slider").setData("slider")
