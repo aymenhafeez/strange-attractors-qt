@@ -68,7 +68,6 @@ class ViewManager(QtCore.QObject):
             self.view,
             lambda: (
                 self.animation_controller.is_active()
-                or self.animation_controller.frame > 0
                 and self._animation_mode == "trajectory"
             ),
         )
