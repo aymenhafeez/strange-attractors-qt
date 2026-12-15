@@ -682,7 +682,7 @@ class ConsolePlotCrossHair(QtCore.QObject):
 
         self.v_line = pg.InfiniteLine(angle=90, movable=False)
         self.h_line = pg.InfiniteLine(angle=0, movable=False)
-        self.label = pg.TextItem(anchor=(0, 1), fill=pg.mkColor(18, 22, 28, 220))
+        self.label = pg.TextItem(anchor=(0, 1), fill=plot_colours()["legend_brush"])
 
         for item in (self.v_line, self.h_line, self.label):
             item.setZValue(10)
@@ -748,7 +748,8 @@ class ConsolePlotCrossHair(QtCore.QObject):
         pen = pg.mkPen(colour["crosshair"], width=1)
         self.v_line.setPen(pen)
         self.h_line.setPen(pen)
-        self.label.setColor(colour["label_text"])
+        self.label.setColor(colour["legend_text"])
+        self.label.fill = pg.mkBrush(colour["legend_brush"])
 
 
 class ConsolePlotZoom(QtWidgets.QWidget):
