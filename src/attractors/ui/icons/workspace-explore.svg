@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M48,216V176c24-80,56-104,80-56s48,40,80-48V216Z" fill="#476478" opacity="0.2"/><path d="M40,32V216H224" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M48,176c24-80,56-104,80-56s48,40,80-48" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <style type="text/css" id="current-color-scheme">
+    .ColorScheme-Text {
+      color:#232629;
+    }
+  </style>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 3v15.5H19" stroke-linecap="butt" stroke-linejoin="miter"/>
+    <path d="M5.5 15c2-7 4.5-9 6.5-5s4 2.5 6-4"/>
+  </g>
+</svg>

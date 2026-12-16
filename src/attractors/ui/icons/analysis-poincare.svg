@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M32,184l64-88H224l-64,88Z" fill="#476478" opacity="0.2"/><path d="M32,184l64-88H224l-64,88Z" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="96" cy="152" r="12" fill="#476478"/><circle cx="136" cy="124" r="12" fill="#476478"/><circle cx="172" cy="148" r="12" fill="#476478"/><path d="M136,124V32" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M136,232V200" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <style type="text/css" id="current-color-scheme">
+    .ColorScheme-Text {
+      color:#232629;
+    }
+  </style>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 15.5l5-7h11l-5 7z"/>
+    <path d="M11.5 11V3M11.5 16.5V19"/>
+    <circle cx="8" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+    <circle cx="11.5" cy="11" r="1.25" fill="currentColor" stroke="none"/>
+    <circle cx="14.5" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

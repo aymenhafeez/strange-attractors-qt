@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M48,192C112,184,152,148,216,56V160C160,176,112,192,48,192Z" fill="#476478" opacity="0.2"/><path d="M48,192C112,184,152,148,216,56" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M48,192c64,0,112-16,168-32" stroke="#476478" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="48" cy="192" r="16" fill="#476478"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <style type="text/css" id="current-color-scheme">
+    .ColorScheme-Text {
+      color:#232629;
+    }
+  </style>
+  <g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 18c5-.5 9-4 15-14"/>
+    <path d="M4 18c5 0 9-1.5 15-4"/>
+    <circle cx="4" cy="18" r="1.75" fill="currentColor" stroke="none"/>
+  </g>
+</svg>
