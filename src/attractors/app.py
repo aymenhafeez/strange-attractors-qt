@@ -1248,6 +1248,7 @@ class Window(QtWidgets.QMainWindow):
 
     def show_welcome(self):
         dialog = WelcomeDialog(self, session_store.app_settings())
+        dialog.builder_requested.connect(lambda: self.set_workspace_mode("builder"))
         dialog.system_requested.connect(lambda: self.set_workspace_mode("system"))
         dialog.example_requested.connect(self._open_welcome_example)
         dialog.help_requested.connect(self.help)

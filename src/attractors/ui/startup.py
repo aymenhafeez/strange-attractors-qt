@@ -6,44 +6,51 @@ from pyqtgraph.Qt import QtCore, QtWidgets
 
 class WelcomeDialog(QtWidgets.QDialog):
     system_requested = QtCore.pyqtSignal()
+    builder_requested = QtCore.pyqtSignal()
     example_requested = QtCore.pyqtSignal()
     help_requested = QtCore.pyqtSignal()
 
     def __init__(self, parent, settings):
         super().__init__(parent)
-        self.setWindowTitle("System analysis")
-        self.resize(460, 200)
+        self.setWindowTitle("Systems analysis")
+        self.resize(500, 350)
 
         layout = QtWidgets.QVBoxLayout(self)
         layout.setContentsMargins(28, 24, 28, 24)
         layout.setSpacing(14)
 
-        heading = QtWidgets.QLabel("Welcome to Systems analysis")
+        grid = QtWidgets.QGridLayout()
+
+        heading = QtWidgets.QLabel("Welcome!")
         font = heading.font()
         font.setPointSize(font.pointSize() + 6)
         font.setBold(True)
         heading.setFont(font)
+        heading.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(heading)
 
         description = QtWidgets.QLabel(
-            "Visualise dynamical systems, analyse their behaviour, "
-            "or build your own plots with Python."
+            "Explore and visualise mathematical systems through a variety of interfaces. "
+            "Select one of the modes below or the quick start guide to get started."
         )
         description.setWordWrap(True)
         layout.addWidget(description)
 
-        for text, signal in (
-            ("Explore a system", self.system_requested),
-            ("Try a scripting example", self.example_requested),
-            ("Quick start", self.help_requested),
+        for text, tooltip, signal, row, col in (
+            ("Dynamic systems", "Analyse strange attractors and 2 or 3D ODE systems", self.system_requested, 0, 0),
+            ("Graphing", "Interactive 2 and 3D plotting", self.builder_requested, 0, 1),
+            ("Scripting", "Scripting and plotting interface", self.example_requested, 1, 0),
+            ("Quick start", "Show quick start help", self.help_requested, 1, 1),
         ):
             button = QtWidgets.QPushButton(text)
             button.setMinimumHeight(36)
             button.setAutoDefault(False)
+            button.setToolTip(tooltip)
             button.clicked.connect(self.accept)
             button.clicked.connect(signal.emit)
-            layout.addWidget(button)
+            grid.addWidget(button, row, col)
 
+        layout.addLayout(grid)
         hint = QtWidgets.QLabel(
             "You can reopen this screen from <i>File</i> → <i>Welcome</i>."
         )
